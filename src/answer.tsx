@@ -224,13 +224,13 @@ const QuestionPage = () => {
           {/* Question Text - Only show if answer is not shown */}
           {!showAnswer && (
             <div className="w-full flex flex-col items-center">
-              {url && (
-                <div className="flex justify-center w-full mb-4">
-                  <img src={url} alt="Question Image" className="w-auto h-56 object-contain rounded" />
-                </div>
-              )}
               {questionKey >= 'q16' && questionKey <= 'q25' ? (
                 <div className="w-full max-w-4xl text-center">
+                  {url && (
+                    <div className="flex justify-center w-full mb-4">
+                      <img src={url} alt="Question Image" className="w-auto h-56 object-contain rounded" />
+                    </div>
+                  )}
                   <div className="text-[#edf3f7] text-xl md:text-3xl font-bold text-justify place-self-center tracking-wide mb-5 whitespace-pre-line">
                     {renderText(question)}
                   </div>
@@ -238,12 +238,26 @@ const QuestionPage = () => {
               ) : (
                 <div className="flex gap-8 w-full">
                   {/* Left side for Indonesian question */}
-                  <div className="flex-1 text-[#edf3f7] text-xl md:text-3xl font-bold text-justify place-self-center tracking-wide mb-5 whitespace-pre-line">
-                    {renderText(question)}
+                  <div className="flex-1 flex flex-col items-center">
+                    {url && (
+                      <div className="flex justify-center w-full mb-4">
+                        <img src={url} alt="Question Image" className="w-auto h-56 object-contain rounded" />
+                      </div>
+                    )}
+                    <div className="text-[#edf3f7] text-xl md:text-3xl font-bold text-justify place-self-center tracking-wide mb-5 whitespace-pre-line">
+                      {renderText(question)}
+                    </div>
                   </div>
                   {/* Right side for English question */}
-                  <div className="flex-1 text-[#edf3f7] text-xl md:text-3xl font-bold text-justify place-self-center tracking-wide mb-5 whitespace-pre-line">
-                    {renderText(questionEN)}
+                  <div className="flex-1 flex flex-col items-center">
+                    {url && (
+                      <div className="flex justify-center w-full mb-4">
+                        <img src={url} alt="Question Image" className="w-auto h-56 object-contain rounded" />
+                      </div>
+                    )}
+                    <div className="text-[#edf3f7] text-xl md:text-3xl font-bold text-justify place-self-center tracking-wide mb-5 whitespace-pre-line">
+                      {renderText(questionEN)}
+                    </div>
                   </div>
                 </div>
               )}
